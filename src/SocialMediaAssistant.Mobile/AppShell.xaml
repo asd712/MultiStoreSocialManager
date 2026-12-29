@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:SocialMediaAssistant.Mobile" x:Class="SocialMediaAssistant.Mobile.AppShell" FlyoutBehavior="Disabled" Title="دستیار مدیریت روبیکا">
+  <TabBar>
+    <ShellContent Title="خانه" Route="home" ContentTemplate="{DataTemplate local:MainPage}" />
+    <ShellContent Title="کانال‌ها" Route="channels" ContentTemplate="{DataTemplate local:ChannelsPage}" />
+    <ShellContent Title="کالاها" Route="products" ContentTemplate="{DataTemplate local:ProductsPage}" />
+    <ShellContent Title="مخاطبان" Route="contacts" ContentTemplate="{DataTemplate local:ContactsPage}" />
+    <ShellContent Title="ربات‌ها" Route="bots" ContentTemplate="{DataTemplate local:BotsPage}" />
+    <ShellContent Title="زمان‌بندی" Route="schedule" ContentTemplate="{DataTemplate local:SchedulePage}" />
+    <ShellContent Title="انبار" Route="warehouse" ContentTemplate="{DataTemplate local:WarehousePage}" />
+  </TabBar>
+</Shell>

@@ -1,0 +1,6 @@
+Rubika Icon.png
+Author: CyberAdjoint
+Source: https://commons.wikimedia.org/wiki/File:Rubika_Icon.png
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+The logo image is included unmodified. The application applies opacity and blur only at render time.
+Rubika is a trademark of its respective owner; this project is not an official Rubika application.

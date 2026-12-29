@@ -1,0 +1,59 @@
+# .NET build outputs
+**/bin/
+**/obj/
+.vs/
+**/*.user
+**/*.suo
+*.sln.docstates
+
+# IDE
+.idea/
+.vscode/
+
+# Runtime data and private customer/shop information
+UserData/
+**/UserData/
+Data/
+**/Data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.temp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings*.json
+secrets/
+**/secrets/
+*.secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Android / MAUI
+**/Platforms/Android/.gradle/
+**/android/.gradle/
+**/android/local.properties
+**/android/app/build/
+**/Resources/Raw/*.keystore
+
+# Backups and archives
+Backups/
+**/Backups/
+*.bak
+*.backup*
+*.old
+*.zip
+*.7z
+*.rar
+
+# OS files
+.DS_Store
+Thumbs.db

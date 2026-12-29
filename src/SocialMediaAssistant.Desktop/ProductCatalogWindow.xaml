@@ -1,0 +1,182 @@
+<Window x:Class="SocialMediaAssistant.Desktop.ProductCatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="کاتالوگ کالاهای مجاز" Height="780" Width="1120"
+        MinHeight="680" MinWidth="980" WindowStartupLocation="CenterOwner"
+        FlowDirection="LeftToRight" Background="#FF090E1A" Foreground="#FFF2F4EF" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+    <Window.Resources>
+        <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Tahoma"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextOptions.TextFormattingMode" Value="Display"/><Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/></Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#FF111B2E"/>
+            <Setter Property="Foreground" Value="#FFF2F4EF"/>
+            <Setter Property="BorderBrush" Value="#FF6D5A9C"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Height" Value="34"/><Setter Property="FontFamily" Value="Tahoma"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,4,0,8"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#FF263A59"/>
+            <Setter Property="Foreground" Value="#FFF2F4EF"/>
+            <Setter Property="BorderBrush" Value="#FF6D5A9C"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Height" Value="34"/><Setter Property="FontFamily" Value="Tahoma"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,4,0,8"/>
+        </Style>
+        <LinearGradientBrush x:Key="ButtonBlueBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFEDE9FE" Offset="0"/><GradientStop Color="#FFC4B5FD" Offset="0.18"/><GradientStop Color="#FF8B5CF6" Offset="0.48"/><GradientStop Color="#FFA78BFA" Offset="0.76"/><GradientStop Color="#FF6D28D9" Offset="1"/></LinearGradientBrush><LinearGradientBrush x:Key="ButtonMetalHoverBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFFFFFFF" Offset="0"/><GradientStop Color="#FFEDE9FE" Offset="0.38"/><GradientStop Color="#FF7C3AED" Offset="1"/></LinearGradientBrush><LinearGradientBrush x:Key="ButtonMetalPressedBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FF4C1D95" Offset="0"/><GradientStop Color="#FF6D28D9" Offset="0.55"/><GradientStop Color="#FF3B0764" Offset="1"/></LinearGradientBrush><LinearGradientBrush x:Key="ButtonGlossBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#BFFFFFFF" Offset="0"/><GradientStop Color="#30FFFFFF" Offset="0.42"/><GradientStop Color="#08000000" Offset="1"/></LinearGradientBrush>
+        <LinearGradientBrush x:Key="SteelEdgeBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF8B5CF6" Offset="0"/>
+            <GradientStop Color="#FFE9D5FF" Offset="0.28"/>
+            <GradientStop Color="#FF6D28D9" Offset="0.56"/>
+            <GradientStop Color="#FFC4B5FD" Offset="0.82"/>
+            <GradientStop Color="#FF5B21B6" Offset="1"/>
+        </LinearGradientBrush>
+        <DrawingBrush x:Key="SteelHatchBrush" Viewport="0,0,8,8" ViewportUnits="Absolute" TileMode="Tile" Stretch="None">
+            <DrawingBrush.Drawing><GeometryDrawing Geometry="M 0,8 L 8,0"><GeometryDrawing.Pen><Pen Brush="#38E4E9ED" Thickness="0.7"/></GeometryDrawing.Pen></GeometryDrawing></DrawingBrush.Drawing>
+        </DrawingBrush>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ButtonBlueBrush}"/>
+            <Setter Property="Foreground" Value="#FFF7FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource SteelEdgeBrush}"/>
+            <Setter Property="BorderThickness" Value="4.5"/>
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FF02080D" BlurRadius="11" ShadowDepth="3" Opacity="0.62"/></Setter.Value></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonOuter" Background="{StaticResource ButtonBlueBrush}" BorderBrush="{StaticResource SteelEdgeBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="1">
+                            <Border x:Name="ButtonSurface" Background="{StaticResource ButtonBlueBrush}" BorderBrush="#FFEDE9FE" BorderThickness="1.5" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    
+                                    
+                                    
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                                </Grid>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonSurface" Property="Background" Value="{StaticResource ButtonMetalHoverBrush}"/><Setter TargetName="ButtonOuter" Property="BorderThickness" Value="5"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonSurface" Property="Background" Value="{StaticResource ButtonMetalPressedBrush}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonSurface" Property="Background" Value="#FF9AA8AF"/><Setter Property="Foreground" Value="#FF46545C"/><Setter Property="Opacity" Value="0.68"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="DataGrid"><Setter Property="FontFamily" Value="Tahoma"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#FF18263D"/>
+            <Setter Property="Foreground" Value="#FFF2F4EF"/>
+            <Setter Property="RowBackground" Value="#FF21314D"/>
+            <Setter Property="AlternatingRowBackground" Value="#FF263A59"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="18" FlowDirection="RightToLeft">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <UniformGrid Rows="1" Columns="7" Height="4" Margin="0,0,0,12">
+                <Border Background="#FFEF476F" Margin="1" CornerRadius="2"/>
+                <Border Background="#FFFF9F43" Margin="1" CornerRadius="2"/>
+                <Border Background="#FFFFC857" Margin="1" CornerRadius="2"/>
+                <Border Background="#FF8B5CF6" Margin="1" CornerRadius="2"/>
+                <Border Background="#FF2DD4BF" Margin="1" CornerRadius="2"/>
+                <Border Background="#FF4DA3FF" Margin="1" CornerRadius="2"/>
+                <Border Background="#FFA78BFA" Margin="1" CornerRadius="2"/>
+            </UniformGrid>
+            <TextBlock Text="کاتالوگ کالا و فهرست قیمت" FontSize="25" FontWeight="Bold"/>
+            <TextBlock Text="ثبت محلی کالاهای خوراکی و نوشیدنی مجاز، موجودی و قیمت واحد؛ بدون ارسال خودکار"
+                       Foreground="#FFCBD5E1" Margin="0,5,0,12" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox" Grid.Column="0" Margin="0,4,8,4"
+                     ToolTip="جست‌وجو بر اساس نام، کد یا گروه کالا"
+                     TextChanged="SearchBox_TextChanged"/>
+            <TextBlock Grid.Column="1" Text="گروه‌های قابل ثبت: شکلات و شیرینی، تنقلات، آبمیوه، نوشیدنی، نوشیدنی انرژی‌زا، قهوه و نسکافه"
+                       Foreground="#FFCBD5E1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="8,0"/>
+        </Grid>
+        <DataGrid x:Name="ProductsGrid" Grid.Row="2" AutoGenerateColumns="False"
+                  SelectionChanged="ProductsGrid_SelectionChanged" Margin="0,0,0,12">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="کد کالا" Binding="{Binding Sku}" Width="105"/>
+                <DataGridTextColumn Header="نام کالا" Binding="{Binding Name}" Width="2*"/>
+                <DataGridTextColumn Header="گروه" Binding="{Binding Category}" Width="1.5*"/>
+                <DataGridTextColumn Header="واحد" Binding="{Binding Unit}" Width="85"/>
+                <DataGridTextColumn Header="قیمت واحد" Binding="{Binding PriceLabel}" Width="125"/>
+                <DataGridTextColumn Header="موجودی" Binding="{Binding StockLabel}" Width="100"/>
+                <DataGridTextColumn Header="آخرین ویرایش" Binding="{Binding UpdatedAtLabel}" Width="145"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Background="#FF18263D" BorderBrush="#FF2DD4BF" BorderThickness="1"
+                CornerRadius="10" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+                    <TextBlock Text="نام کالا"/>
+                    <TextBox x:Name="NameBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
+                    <TextBlock Text="کد کالا (اختیاری)"/>
+                    <TextBox x:Name="SkuBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="5">
+                    <TextBlock Text="گروه کالا"/>
+                    <ComboBox x:Name="CategoryBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="3" Margin="5">
+                    <TextBlock Text="واحد شمارش"/>
+                    <ComboBox x:Name="UnitBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
+                    <TextBlock Text="قیمت واحد"/>
+                    <TextBox x:Name="PriceBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
+                    <TextBlock Text="واحد پول"/>
+                    <ComboBox x:Name="CurrencyBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="5">
+                    <TextBlock Text="موجودی"/>
+                    <TextBox x:Name="StockBox"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="3" Margin="5">
+                    <TextBlock Text="یادداشت داخلی"/>
+                    <TextBox x:Name="NotesBox"/>
+                </StackPanel>
+                <WrapPanel Grid.Row="2" Grid.ColumnSpan="4" HorizontalAlignment="Right" Margin="0,4,0,0">
+                    <Button Content="ثبت کالای جدید" Click="AddProduct_Click" Background="{StaticResource ButtonBlueBrush}"/>
+                    <Button Content="ذخیره ویرایش" Click="UpdateProduct_Click" Background="{StaticResource ButtonBlueBrush}"/>
+                    <Button Content="حذف کالای انتخاب‌شده" Click="DeleteProduct_Click" Background="#8F3434"/>
+                    <Button Content="پاک‌کردن فرم" Click="ClearForm_Click"/>
+                    <Button Content="خروجی فهرست قیمت CSV" Click="ExportPriceList_Click" Background="#FF2E3B43"/>
+                </WrapPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
