@@ -1,7 +1,5 @@
 # MultiStore Social Manager
 
-[![.NET build and smoke tests](https://github.com/asd712/MultiStoreSocialManager/actions/workflows/dotnet.yml/badge.svg)](https://github.com/asd712/MultiStoreSocialManager/actions/workflows/dotnet.yml)
-
 A Persian-first management workspace for shops and social-channel sales operations. MultiStore Social Manager brings product, inventory, customer, channel, content-planning, and bot-profile records into one desktop and mobile-oriented solution, with a shared .NET core and local-first data storage.
 
 ## Product overview
@@ -34,7 +32,7 @@ The project is designed around the day-to-day workflow of small shops and multi-
 - .NET MAUI for Android
 - Shared class library and repository abstractions
 - JSON-based local persistence
-- GitHub Actions for continuous build and smoke-test validation
+- Repeatable local build and smoke-test validation
 
 ## Architecture
 
@@ -80,7 +78,7 @@ The current source snapshot has been validated locally:
 - **Solution build:** successful.
 - **Build warnings/errors:** 0 warnings and 0 errors.
 - **Core smoke tests:** all 19 checks passed.
-- **Continuous integration:** GitHub Actions builds the Windows desktop/Core solution and runs the Core smoke checks on pushes and pull requests.
+- **Automated validation:** the repository includes a repeatable smoke-test executable for core data and storage behavior.
 
 The Android MAUI client is included as a separate platform target and requires the Android toolchain described above.
 
